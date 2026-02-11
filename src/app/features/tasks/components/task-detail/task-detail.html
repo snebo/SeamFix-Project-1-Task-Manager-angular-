@@ -1,16 +1,72 @@
-<a routerLink="/task">← Back</a>
-<div *ngIf="task; else missing">
-  <h2>{{ task.title }}</h2>
-  <p>{{ task.description }}</p>
+<div class="comic-page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp" aria-hidden="true">TM</span>
+      <div class="titles">
+        <h1><a [routerLink]="['/']">Task Manager</a></h1>
+        <p class="subtitle">Task details, inked clean.</p>
+      </div>
+    </div>
+  </header>
 
-  <ul>
-    <li>Priority: {{ task.priority }}</li>
-    <li>Due: {{ task.dueDate | date }}</li>
-    <li>Created: {{ task.createdAt | date: 'medium' }}</li>
-    <li>Status: {{ task.completed ? 'Completed' : 'Open' }}</li>
-  </ul>
+  <main class="content">
+    <section class="panel" *ngIf="task; else missing">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="bubble">{{ task.title }}</span>
+        </h2>
+
+        <span
+          class="badge"
+          [class.low]="task.priority === 'low'"
+          [class.medium]="task.priority === 'medium'"
+          [class.high]="task.priority === 'high'"
+        >
+          {{ task.priority }}
+        </span>
+      </div>
+
+      <p class="desc" *ngIf="task.description; else noDesc">
+        {{ task.description }}
+      </p>
+      <ng-template #noDesc>
+        <p class="desc muted">No description.</p>
+      </ng-template>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Due</div>
+          <div class="stat-value">{{ task.dueDate | date }}</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">Created</div>
+          <div class="stat-value">{{ task.createdAt | date: 'medium' }}</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">Status</div>
+          <div class="stat-value">
+            <span class="status" [class.done]="task.completed">
+              <span class="burst" aria-hidden="true">{{ task.completed ? '✓' : '!' }}</span>
+              {{ task.completed ? 'Completed' : 'Open' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional: add actions here later (toggle, edit, delete) -->
+      <div class="actions">
+        <a class="btn" routerLink="/task">Back to list</a>
+      </div>
+    </section>
+
+    <ng-template #missing>
+      <section class="panel empty">
+        <h2 class="panel-title"><span class="bubble">Task not found</span></h2>
+        <p class="desc">Try going back to the list first.</p>
+        <a class="btn primary" routerLink="/task">← Back to Tasks</a>
+      </section>
+    </ng-template>
+  </main>
 </div>
-
-<ng-template #missing>
-  <p>Task not found (try going back to the list first).</p>
-</ng-template>

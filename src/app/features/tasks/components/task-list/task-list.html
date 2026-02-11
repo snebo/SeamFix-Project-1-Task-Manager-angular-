@@ -1,45 +1,123 @@
-<h2>Tasks</h2>
+<div class="comic-page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="stamp" aria-hidden="true">TM</span>
+      <div class="titles">
+        <h1><a [routerLink]="['/']">Task Manager</a></h1>
+      </div>
+    </div>
 
-<form (ngSubmit)="create()">
-  <label>
-    Title
-    <input name="title" [(ngModel)]="newTask.title" required />
-  </label>
+    <nav class="nav">
+      <a class="btn" [routerLink]="['/']">Home</a>
+      <a class="btn primary" [routerLink]="['/task']">Tasks</a>
+    </nav>
+  </header>
 
-  <label>
-    Description
-    <textarea name="description" [(ngModel)]="newTask.description"></textarea>
-  </label>
+  <main class="content">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="bubble">Tasks</span>
+        </h2>
+        <span class="hint">Add one below — it’ll pop into the list.</span>
+      </div>
 
-  <label>
-    Priority
-    <select name="priority" [(ngModel)]="newTask.priority">
-      <option value="low">low</option>
-      <option value="medium">medium</option>
-      <option value="high">high</option>
-    </select>
-  </label>
+      <form class="task-form" (ngSubmit)="create()">
+        <div class="grid">
+          <label class="field">
+            <span class="label">Title</span>
+            <input
+              class="control"
+              name="title"
+              [(ngModel)]="newTask.title"
+              required
+              placeholder="e.g. Finish report"
+            />
+          </label>
 
-  <label>
-    Due date
-    <input name="dueDate" type="date" [(ngModel)]="newTask.dueDate" />
-  </label>
+          <label class="field">
+            <span class="label">Priority</span>
+            <select class="control" name="priority" [(ngModel)]="newTask.priority">
+              <option value="low">low</option>
+              <option value="medium">medium</option>
+              <option value="high">high</option>
+            </select>
+          </label>
 
-  <button type="submit">Add Task</button>
-</form>
+          <label class="field span-2">
+            <span class="label">Description</span>
+            <textarea
+              class="control"
+              name="description"
+              [(ngModel)]="newTask.description"
+              placeholder="Optional details…"
+            ></textarea>
+          </label>
 
-<hr />
+          <label class="field">
+            <span class="label">Due date</span>
+            <input class="control" name="dueDate" type="date" [(ngModel)]="newTask.dueDate" />
+          </label>
 
-<ul>
-  <li *ngFor="let t of tasks$ | async" [appHighlightCompleted]="t.completed">
-    <a [routerLink]="['/task', t.id]">
-      <strong>{{ t.title }}</strong>
-    </a>
-    <div>{{ t.description | truncate: 40 }}</div>
-    <small>Priority: {{ t.priority }} | Due: {{ t.dueDate | date }}</small>
+          <div class="actions">
+            <button class="btn primary" type="submit">Add Task</button>
+            <button class="btn ghost" type="reset">Clear</button>
+          </div>
+        </div>
+      </form>
+    </section>
 
-    <button (click)="toggleCompleted(t.id, t.completed)">
-      {{ t.completed ? 'Mark Incomplete' : 'Mark Completed' }}
-    </button>
-  </li>
-</ul>
+    <section class="panel list-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">
+          <span class="bubble">Your List</span>
+        </h2>
+      </div>
+
+      <ul class="task-list">
+        <li
+          class="task-card"
+          *ngFor="let t of tasks$ | async"
+          [appHighlightCompleted]="t.completed"
+          [class.done]="t.completed"
+        >
+          <div class="card-top">
+            <a class="title" [routerLink]="['/task', t.id]">
+              <strong>{{ t.title }}</strong>
+            </a>
+
+            <span
+              class="badge"
+              [class.low]="t.priority === 'low'"
+              [class.medium]="t.priority === 'medium'"
+              [class.high]="t.priority === 'high'"
+            >
+              {{ t.priority }}
+            </span>
+          </div>
+
+          <div class="desc">{{ t.description | truncate: 40 }}</div>
+
+          <div class="meta">
+            <span class="meta-item">
+              <span class="meta-label">Due:</span>
+              <span>{{ t.dueDate | date }}</span>
+            </span>
+
+            <span class="meta-item" *ngIf="t.completed">
+              <span class="burst" aria-hidden="true">✓</span>
+              <span>Completed</span>
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn" type="button" (click)="toggleCompleted(t.id, t.completed)">
+              {{ t.completed ? 'Mark Incomplete' : 'Mark Completed' }}
+            </button>
+            <a class="btn ghost" [routerLink]="['/task', t.id]">Open →</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
