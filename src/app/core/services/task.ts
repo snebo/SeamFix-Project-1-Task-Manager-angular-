@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, catchError, Observable, of, tap } from 'rxjs';
 import { NewTask, TaskViewModel } from '../models/task.model';
 import { HttpClient } from '@angular/common/http';
 
@@ -43,7 +43,24 @@ export class TaskService {
   }
 
   getByIdFromCache(id: number): TaskViewModel | undefined {
-    console.log('tasks: ', this._tasks);
-    return this._tasks.value.find((t) => t.id === id);
+    return this._tasks.value.find((t) => t.id == id);
+  }
+  getTaskById(id: number): Observable<TaskViewModel | undefined> {
+    const cached = this.getByIdFromCache(id);
+    console.log('cached:', cached);
+    if (cached) return of(cached);
+
+    return this.http.get<TaskViewModel>(`${this.databaseUrl}/${id}`).pipe(
+      tap((task) => {
+        if (task) {
+          const exists = this._tasks.value.some((t) => t.id == task.id);
+          console.log('exists: ', exists);
+          if (!exists) {
+            this._tasks.next([...this._tasks.value, task]);
+          }
+        }
+      }),
+      catchError(() => of(undefined)),
+    );
   }
 }
