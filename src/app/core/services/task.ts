@@ -1,8 +1,48 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { newTask, TaskViewModel } from '../models/task.model';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Task {
-  
+  private readonly databaseUrl = 'http://localhost:3000/tasks';
+
+  private readonly _tasks = new BehaviorSubject<TaskViewModel[]>([]);
+  readonly tasks$ = this._tasks.asObservable();
+
+  constructor(private http: HttpClient) {}
+
+  loadTasks(): Observable<TaskViewModel[]> {
+    return this.http
+      .get<TaskViewModel[]>(this.databaseUrl)
+      .pipe(tap((tasks) => this._tasks.next(tasks)));
+  }
+
+  addTask(payload: newTask): Observable<TaskViewModel> {
+    const createdAt = new Date().toISOString();
+    const body: Partial<TaskViewModel> = {
+      ...payload,
+      createdAt,
+      completed: payload.completed ?? false,
+    };
+
+    return this.http
+      .post<TaskViewModel>(this.databaseUrl, body)
+      .pipe(tap((created) => this._tasks.next([...this._tasks.value, created])));
+  }
+
+  setCompleted(id: number, completed: boolean): Observable<TaskViewModel> {
+    return this.http.patch<TaskViewModel>(`${this.databaseUrl}/${id}`, { completed }).pipe(
+      tap((updated) => {
+        const next = this._tasks.value.map((t) => (t.id === id ? updated : t));
+        this._tasks.next(next);
+      }),
+    );
+  }
+
+  getByIdFromCache(id: number): TaskViewModel | undefined {
+    return this._tasks.value.find((t) => t.id === id);
+  }
 }
