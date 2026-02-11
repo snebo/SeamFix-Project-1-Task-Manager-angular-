@@ -11,16 +11,19 @@ describe('TaskDetail', () => {
   let mockTaskService: any;
 
   beforeEach(async () => {
+    const mockTask = {
+      id: 1,
+      title: 'Test Task',
+      description: 'Test Description',
+      priority: 'low',
+      dueDate: '2026-02-20T00:00:00.000Z',
+      createdAt: '2026-02-11T10:00:00.000Z',
+      completed: false,
+    };
+
     mockTaskService = {
-      getByIdFromCache: vi.fn().mockReturnValue({
-        id: 1,
-        title: 'Test Task',
-        description: 'Test Description',
-        priority: 'low',
-        dueDate: '2026-02-20T00:00:00.000Z',
-        createdAt: '2026-02-11T10:00:00.000Z',
-        completed: false,
-      }),
+      getByIdFromCache: vi.fn().mockReturnValue(mockTask),
+      getTaskById: vi.fn().mockReturnValue(of(mockTask)), // Add this method
       tasks$: of([]),
     };
 
@@ -31,7 +34,12 @@ describe('TaskDetail', () => {
           provide: ActivatedRoute,
           useValue: {
             snapshot: {
-              paramMap: convertToParamMap({ id: '1' }),
+              paramMap: {
+                get: (key: string) => {
+                  if (key === 'id') return '1';
+                  return null;
+                },
+              },
             },
           },
         },
@@ -46,5 +54,11 @@ describe('TaskDetail', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should load task from service', () => {
+    expect(mockTaskService.getTaskById).toHaveBeenCalledWith(1);
+    expect(component.task).toBeDefined();
+    expect(component.task?.id).toBe(1);
   });
 });

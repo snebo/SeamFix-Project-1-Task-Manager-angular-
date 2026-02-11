@@ -10,17 +10,20 @@ describe('TaskDetail', () => {
   let fixture: ComponentFixture<TaskDetail>;
   let mockTaskService: any;
 
+  const mockTask = {
+    id: 1,
+    title: 'Test Task',
+    description: 'Test Description',
+    priority: 'low',
+    dueDate: '2026-02-20T00:00:00.000Z',
+    createdAt: '2026-02-11T10:00:00.000Z',
+    completed: false,
+  };
+
   beforeEach(async () => {
     mockTaskService = {
-      getByIdFromCache: vi.fn().mockReturnValue({
-        id: 1,
-        title: 'Test Task',
-        description: 'Test Description',
-        priority: 'low',
-        dueDate: '2026-02-20T00:00:00.000Z',
-        createdAt: '2026-02-11T10:00:00.000Z',
-        completed: false,
-      }),
+      getByIdFromCache: vi.fn().mockReturnValue(mockTask),
+      getTaskById: vi.fn().mockReturnValue(of(mockTask)),
       tasks$: of([]),
     };
 
@@ -54,8 +57,7 @@ describe('TaskDetail', () => {
   });
 
   it('should load task from service', () => {
-    expect(mockTaskService.getByIdFromCache).toHaveBeenCalledWith(1);
-    expect(component.task).toBeDefined();
-    expect(component.task?.id).toBe(1);
+    expect(mockTaskService.getTaskById).toHaveBeenCalledWith(1);
+    expect(component.task).toEqual(mockTask);
   });
 });
