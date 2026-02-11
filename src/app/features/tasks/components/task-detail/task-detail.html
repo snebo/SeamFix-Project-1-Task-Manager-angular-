@@ -1,1 +1,17 @@
-<p>task-detail works!</p>
+<a routerLink="/tasks">← Back</a>
+
+<div *ngIf="task; else missing">
+  <h2>{{ task.title }}</h2>
+  <p>{{ task.description }}</p>
+
+  <ul>
+    <li>Priority: {{ task.priority }}</li>
+    <li>Due: {{ task.dueDate | date }}</li>
+    <li>Created: {{ task.createdAt | date: 'medium' }}</li>
+    <li>Status: {{ task.completed ? 'Completed' : 'Open' }}</li>
+  </ul>
+</div>
+
+<ng-template #missing>
+  <p>Task not found (try going back to the list first).</p>
+</ng-template>

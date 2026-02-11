@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Task } from './task';
+import { TaskService } from './task';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TaskViewModel } from '../models/task.model';
 import { firstValueFrom } from 'rxjs';
 import { provideHttpClient } from '@angular/common/http';
 
 describe('Task', () => {
-  let service: Task;
+  let service: TaskService;
   let httpMock: HttpTestingController;
 
   const databaseUrl = 'http://localhost:3000/tasks';
@@ -26,9 +26,9 @@ describe('Task', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [Task, provideHttpClient(), provideHttpClientTesting()],
+      providers: [TaskService, provideHttpClient(), provideHttpClientTesting()],
     });
-    service = TestBed.inject(Task);
+    service = TestBed.inject(TaskService);
     httpMock = TestBed.inject(HttpTestingController);
   });
 
@@ -56,7 +56,7 @@ describe('Task', () => {
     httpMock.expectOne(databaseUrl).flush([]);
     await loadPromise;
 
-    const newTask = {
+    const NewTask = {
       title: 'new',
       description: 'desc',
       priority: 'medium' as const,
@@ -64,13 +64,13 @@ describe('Task', () => {
       completed: false,
     };
 
-    const addPromise = firstValueFrom(service.addTask(newTask));
+    const addPromise = firstValueFrom(service.addTask(NewTask));
 
     const postReq = httpMock.expectOne(databaseUrl);
     expect(postReq.request.method).toBe('POST');
     postReq.flush({
       id: 99,
-      ...newTask,
+      ...NewTask,
       createdAt: '2026-02-11T12:00:00.000Z',
     });
 

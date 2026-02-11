@@ -1,22 +1,31 @@
 {
-    "tasks": [
-        {
-            "id": 1,
-            "title": "write angular skeleton",
-            "description": "Create components, routing, and a task service",
-            "priority": "high",
-            "dueDate": "2026-02-20T00:00:00.000Z",
-            "createdAt": "2026-02-11T10:00:00.000Z",
-            "completed": false
-        },
-        {
-            "id": 2,
-            "title": "add truncate pipe",
-            "description": "Show a shortened description on the list view",
-            "priority": "medium",
-            "dueDate": "2026-02-18T00:00:00.000Z",
-            "createdAt": "2026-02-11T10:10:00.000Z",
-            "completed": true
-        }
-    ]
+  "tasks": [
+    {
+      "id": "1",
+      "title": "write angular skeleton",
+      "description": "Create components, routing, and a task service",
+      "priority": "high",
+      "dueDate": "2026-02-20T00:00:00.000Z",
+      "createdAt": "2026-02-11T10:00:00.000Z",
+      "completed": false
+    },
+    {
+      "id": "2",
+      "title": "add truncate pipe",
+      "description": "Show a shortened description on the list view",
+      "priority": "medium",
+      "dueDate": "2026-02-18T00:00:00.000Z",
+      "createdAt": "2026-02-11T10:10:00.000Z",
+      "completed": true
+    },
+    {
+      "id": "255d",
+      "title": "complete this",
+      "description": "add styles and other things that make this assignment look fancy",
+      "priority": "high",
+      "dueDate": "2026-02-12",
+      "completed": true,
+      "createdAt": "2026-02-11T17:21:10.500Z"
+    }
+  ]
 }

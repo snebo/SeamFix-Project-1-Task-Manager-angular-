@@ -1,1 +1,45 @@
-<p>task-list works!</p>
+<h2>Tasks</h2>
+
+<form (ngSubmit)="create()">
+  <label>
+    Title
+    <input name="title" [(ngModel)]="newTask.title" required />
+  </label>
+
+  <label>
+    Description
+    <textarea name="description" [(ngModel)]="newTask.description"></textarea>
+  </label>
+
+  <label>
+    Priority
+    <select name="priority" [(ngModel)]="newTask.priority">
+      <option value="low">low</option>
+      <option value="medium">medium</option>
+      <option value="high">high</option>
+    </select>
+  </label>
+
+  <label>
+    Due date
+    <input name="dueDate" type="date" [(ngModel)]="newTask.dueDate" />
+  </label>
+
+  <button type="submit">Add Task</button>
+</form>
+
+<hr />
+
+<ul>
+  <li *ngFor="let t of tasks$ | async" [appHighlightCompleted]="t.completed">
+    <a [routerLink]="['/tasks', t.id]">
+      <strong>{{ t.title }}</strong>
+    </a>
+    <div>{{ t.description | truncate: 40 }}</div>
+    <small>Priority: {{ t.priority }} | Due: {{ t.dueDate | date }}</small>
+
+    <button (click)="toggleCompleted(t.id, t.completed)">
+      {{ t.completed ? 'Mark Incomplete' : 'Mark Completed' }}
+    </button>
+  </li>
+</ul>

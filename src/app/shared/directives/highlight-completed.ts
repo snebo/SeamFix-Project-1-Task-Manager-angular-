@@ -1,11 +1,15 @@
-import { Directive } from '@angular/core';
+import { Directive, HostBinding, Input } from '@angular/core';
 
 @Directive({
   selector: '[appHighlightCompleted]',
-  standalone: false,
+  standalone: true,
 })
 export class HighlightCompleted {
+  constructor() {}
+  @Input() appHighlightCompleted = false;
 
-  constructor() { }
-
+  @HostBinding('class.completed')
+  get completedClass() {
+    return this.appHighlightCompleted;
+  }
 }

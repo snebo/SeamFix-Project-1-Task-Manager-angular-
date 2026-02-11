@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { TaskViewModel } from '../../../../core/models/task.model';
+import { ActivatedRoute } from '@angular/router';
+import { TaskService } from '../../../../core/services/task';
 
 @Component({
   selector: 'app-task-detail',
@@ -6,6 +9,16 @@ import { Component } from '@angular/core';
   templateUrl: './task-detail.html',
   styleUrl: './task-detail.scss',
 })
-export class TaskDetail {
+export class TaskDetail implements OnInit {
+  task?: TaskViewModel;
 
+  constructor(
+    private route: ActivatedRoute,
+    private taskService: TaskService,
+  ) {}
+
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.task = this.taskService.getByIdFromCache(id);
+  }
 }

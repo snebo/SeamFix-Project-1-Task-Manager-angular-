@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { newTask, TaskViewModel } from '../models/task.model';
+import { NewTask, TaskViewModel } from '../models/task.model';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
-export class Task {
+export class TaskService {
   private readonly databaseUrl = 'http://localhost:3000/tasks';
 
   private readonly _tasks = new BehaviorSubject<TaskViewModel[]>([]);
@@ -20,7 +20,7 @@ export class Task {
       .pipe(tap((tasks) => this._tasks.next(tasks)));
   }
 
-  addTask(payload: newTask): Observable<TaskViewModel> {
+  addTask(payload: NewTask): Observable<TaskViewModel> {
     const createdAt = new Date().toISOString();
     const body: Partial<TaskViewModel> = {
       ...payload,
