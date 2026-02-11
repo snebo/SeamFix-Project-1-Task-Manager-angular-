@@ -43,6 +43,7 @@ export class TaskService {
   }
 
   getByIdFromCache(id: number): TaskViewModel | undefined {
+    console.log('tasks: ', this._tasks);
     return this._tasks.value.find((t) => t.id === id);
   }
 }

@@ -32,7 +32,7 @@
 
 <ul>
   <li *ngFor="let t of tasks$ | async" [appHighlightCompleted]="t.completed">
-    <a [routerLink]="['/tasks', t.id]">
+    <a [routerLink]="['/task', t.id]">
       <strong>{{ t.title }}</strong>
     </a>
     <div>{{ t.description | truncate: 40 }}</div>

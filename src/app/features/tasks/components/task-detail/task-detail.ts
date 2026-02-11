@@ -19,6 +19,8 @@ export class TaskDetail implements OnInit {
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
+    console.log('taskId: ', id);
     this.task = this.taskService.getByIdFromCache(id);
+    console.log('task: ', this.task);
   }
 }
